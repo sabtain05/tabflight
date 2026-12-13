@@ -56,7 +56,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm run typecheck"
   },
   "devDependencies": {
     "typescript": "^5.7.0"

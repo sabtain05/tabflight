@@ -1,0 +1,64 @@
+{
+  "name": "tabflight",
+  "version": "1.0.0",
+  "description": "Zero-dependency, <2 KB cross-tab singleflight engine that prevents multi-tab token refresh and polling stampedes using Web Locks and BroadcastChannel.",
+  "keywords": [
+    "singleflight",
+    "cross-tab",
+    "multi-tab",
+    "web-locks",
+    "broadcast-channel",
+    "jwt",
+    "token-refresh",
+    "deduplication",
+    "race-condition",
+    "browser",
+    "typescript",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "sabtain05",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sabtain05/tabflight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sabtain05/tabflight/issues"
+  },
+  "homepage": "https://github.com/sabtain05/tabflight#readme",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
